@@ -1,0 +1,17 @@
+# Binaries
+/server
+/bin/
+*.exe
+
+# Test / coverage output
+*.out
+coverage.*
+
+# Local env
+.env
+.env.local
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,10 @@
+{{ include "app.fullname" . }} has been deployed.
+
+Image:    {{ include "app.image" . }}
+Replicas: {{ if .Values.autoscaling.enabled }}{{ .Values.autoscaling.minReplicas }}-{{ .Values.autoscaling.maxReplicas }} (HPA){{ else }}{{ .Values.replicaCount }}{{ end }}
+
+Try it from your machine:
+
+  kubectl port-forward svc/{{ include "app.fullname" . }} 8080:{{ .Values.service.port }}
+  curl localhost:8080/
+  curl localhost:8080/metrics

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: gitops-microservice-demo
+description: A cloud-native demo microservice with Prometheus metrics and probes.
+type: application
+version: 0.1.0        # chart version
+appVersion: "0.1.0"   # default app image tag
+maintainers:
+  - name: Venkateswari Sudalai
+sources:
+  - https://github.com/venkateswarisudalai/gitops-microservice-demo

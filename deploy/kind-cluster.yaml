@@ -1,0 +1,13 @@
+# A throwaway local cluster for end-to-end testing:
+#   kind create cluster --config deploy/kind-cluster.yaml
+#   make docker-build
+#   kind load docker-image ghcr.io/venkateswarisudalai/gitops-microservice-demo:<tag>
+#   helm install demo deploy/helm/app --set image.tag=<tag> --set autoscaling.enabled=false
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8080
+        protocol: TCP

@@ -1,0 +1,12 @@
+# golangci-lint configuration. A small, opinionated set of linters that catch
+# real bugs without being noisy.
+version: "2"
+linters:
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - misspell
+    - revive

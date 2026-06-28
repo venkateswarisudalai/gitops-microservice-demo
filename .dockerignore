@@ -1,0 +1,8 @@
+.git
+.github
+deploy
+*.md
+LICENSE
+Makefile
+.gitignore
+.dockerignore

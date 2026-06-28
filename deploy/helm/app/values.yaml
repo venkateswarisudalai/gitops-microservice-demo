@@ -1,0 +1,53 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/venkateswarisudalai/gitops-microservice-demo
+  # Defaults to .Chart.AppVersion when empty. Override per environment / CD.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+# Horizontal Pod Autoscaler. Enable in clusters with metrics-server.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+ingress:
+  enabled: false
+  className: nginx
+  host: demo.example.com
+  annotations: {}
+
+# Conservative defaults so the pod schedules on small clusters.
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi
+
+# Prometheus Operator ServiceMonitor. Enable if the CRD is installed.
+serviceMonitor:
+  enabled: false
+  interval: 30s
+
+# Pod-level hardening aligned with the "restricted" Pod Security Standard.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
